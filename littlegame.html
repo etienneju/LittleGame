@@ -403,7 +403,7 @@ function finale(){
 }
 const hot=window.claude?.hot;
 hot?.snapshot&&hot.snapshot(()=>S);
-const READY=true; // 準備好之後改成 true 就能開始遊戲
+const READY=false; // 準備好之後改成 true 就能開始遊戲
 function showStart(){
   const o=document.createElement("div");o.id="start";
   o.innerHTML=`<style>
