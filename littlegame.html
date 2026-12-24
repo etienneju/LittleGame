@@ -82,8 +82,8 @@ button:disabled{opacity:.4;cursor:not-allowed}
 </style>
 <script>
 // ===== 可修改的設定 =====
-const FR=["33","124","566"];                 // 三段線索
-const SEP="-";                               // 顯示格式 33-124566
+const FR=["24","794","877"];                 // 三段線索
+const SEP="-";                               // 顯示格式 24-794877
 const DEV=false;   // 測試用「直接破解」按鈕；正式分享前改成 false 即可隱藏
 const NAMES=["算式推理","拉丁方陣","陣營配置"];
 const STORY=[
@@ -94,8 +94,8 @@ const STORY=[
 const storyBox=i=>`<div class="sbox"><div class="sh">💭 關卡故事・設計理念</div><div>${STORY[i]}</div></div>`;
 const GIVEN=[0,0,4,0,0, 0,0,1,0,3, 4,0,0,5,0, 5,0,0,0,0, 0,1,0,0,0];
 const SOL  =[1,2,4,3,5, 2,5,1,4,3, 4,3,2,5,1, 5,4,3,1,2, 3,1,5,2,4];
-const STARS=[0,5,16];                        // ★1 ★2 ★3 的格子 → 讀出 1 2 4
-const EQ_SOL="96/3+1=33";                   // 第一關的秘密算式（9 格）
+const STARS=[];                              // 第二關不再用 ★ 格讀出線索
+const EQ_SOL="48/3+8=24";                   // 第一關的秘密算式（9 格）
 const HINTS=[
  ["先用含有不同符號的算式試探，看看 ＋ − × ÷ 哪些有出現在答案裡。","等號的右邊是一個兩位數。","答案裡有除法和加法，而且同一個數字重複出現了不只一次。"],
  ["每一列、每一行都要填入 1 到 5，不能重複。先找出每個 4 的位置。","從已知數字最多的一列或一行開始，想想每個空格還剩下哪些數字可以填。","在草稿紙上寫出每個空格的候選數字，只剩一個選擇的格子就先填。"],
@@ -224,7 +224,7 @@ function L1(){
 
 // ---- 第 2 關：5x5 拉丁方陣 ----
 function L2(){
-  $("lv").innerHTML=`<p class="rule">每一列、每一行都要填入 1–5，不得重複。依 ★1 ★2 ★3 的順序讀出三格的數字，就是這一關的線索。</p>
+  $("lv").innerHTML=`<p class="rule">每一列、每一行都要填入 1–5，不得重複。全部填對就能拿到這一關的線索。</p>
   <div class="grid" id="gd"></div><div class="msg" id="msg"></div>
   <div class="row" style="justify-content:center"><button class="g" id="rst">清除重填</button></div>`;
   const gd=$("gd");
